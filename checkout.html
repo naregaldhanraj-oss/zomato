@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Craveo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body data-page="checkout">
+  <header class="site-header scrolled"><nav class="navbar container"><a class="brand" href="../index.html"><span class="brand-mark">C</span><span>Craveo</span></a><div class="nav-panel always"><a href="cart.html">Cart</a><button class="icon-btn" id="themeToggle"><i class="ri-moon-line"></i></button><button class="cart-trigger icon-btn" id="cartTrigger"><i class="ri-shopping-bag-3-line"></i><span class="cart-badge" id="cartBadge">0</span></button></div></nav></header>
+  <main class="page-shell container">
+    <section class="section-heading reveal"><p class="eyebrow">Secure checkout</p><h1>Delivery and payment</h1><p>Complete your order with a polished frontend-only checkout flow.</p></section>
+    <section class="checkout-grid">
+      <form class="checkout-form glass" id="checkoutForm">
+        <h2>Delivery address</h2>
+        <div class="form-grid"><label>Full name<input required placeholder="Aarav Mehta" /></label><label>Phone<input required type="tel" placeholder="+91 98765 43210" /></label></div>
+        <label>Address<textarea required placeholder="Apartment, street, landmark"></textarea></label>
+        <div class="form-grid"><label>City<input required placeholder="Mumbai" /></label><label>Pincode<input required placeholder="400001" /></label></div>
+        <h2>Payment method</h2>
+        <div class="payment-options">
+          <label><input type="radio" name="pay" checked /> UPI / Wallet</label>
+          <label><input type="radio" name="pay" /> Credit card</label>
+          <label><input type="radio" name="pay" /> Cash on delivery</label>
+        </div>
+        <div class="tracking-steps"><span class="active">Address</span><span class="active">Payment</span><span>Kitchen</span><span>Delivered</span></div>
+        <button class="primary-btn full" type="submit"><i class="ri-shield-check-line"></i> Place order</button>
+      </form>
+      <aside class="summary-card glass" id="checkoutSummary"></aside>
+    </section>
+  </main>
+  <div class="success-modal" id="successModal"><div class="success-card glass"><div class="success-check"><i class="ri-check-line"></i></div><h2>Order placed</h2><p>Your animated tracker is ready. Dinner is officially in motion.</p><a class="primary-btn" href="../index.html">Back home</a></div></div>
+  <div id="sharedUi"></div>
+  <script src="../js/data.js"></script><script src="../js/cart.js"></script><script src="../js/darkmode.js"></script><script src="../js/auth.js"></script><script src="../js/search.js"></script><script src="../js/app.js"></script>
+</body>
+</html>
