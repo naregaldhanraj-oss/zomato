@@ -1,0 +1,49 @@
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .75s ease, transform .75s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.skeleton { position: relative; overflow: hidden; min-height: 320px; border-radius: 18px; background: var(--soft); }
+.skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent); animation: shimmer 1.2s infinite; }
+.page-transition { position: fixed; inset: 0; z-index: 900; pointer-events: none; background: var(--gradient); transform: translateY(-100%); animation: pageIn .75s ease both; }
+.magnetic:hover { animation: pulse 1s ease; }
+.badge-pop { animation: badgePop .34s ease; }
+.ripple { position: absolute; border-radius: 999px; pointer-events: none; transform: translate(-50%, -50%); background: rgba(255,255,255,.45); animation: ripple .65s ease-out; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes scrollDot {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 18px); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideToast {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes heartPop {
+  50% { transform: scale(1.18); }
+}
+@keyframes badgePop {
+  50% { transform: scale(1.28); }
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+  50% { transform: scale(1.04); }
+}
+@keyframes ripple {
+  from { width: 0; height: 0; opacity: .75; }
+  to { width: 420px; height: 420px; opacity: 0; }
+}
+@keyframes pageIn {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-100%); }
+}

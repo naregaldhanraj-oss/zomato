@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Craveo is a premium Zomato-inspired restaurant discovery and food delivery frontend." />
+  <title>Craveo | Discover restaurants near you</title>
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="home">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="page-transition"></div>
+  <div class="particles" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="brand magnetic" href="index.html" aria-label="Craveo home">
+        <span class="brand-mark">C</span>
+        <span>Craveo</span>
+      </a>
+      <button class="nav-toggle icon-btn" id="navToggle" aria-label="Open menu"><i class="ri-menu-3-line"></i></button>
+      <div class="nav-panel" id="navPanel">
+        <label class="nav-search" aria-label="Search restaurants">
+          <i class="ri-search-line"></i>
+          <input id="globalSearch" type="search" placeholder="Search restaurants, cuisines, dishes" autocomplete="off" />
+          <button class="voice-btn" type="button" aria-label="Voice search"><i class="ri-mic-line"></i></button>
+          <div class="search-suggestions" id="searchSuggestions"></div>
+        </label>
+        <a href="#restaurants">Restaurants</a>
+        <a href="pages/wishlist.html">Wishlist</a>
+        <button class="ghost-btn" data-auth="login">Login</button>
+        <button class="primary-btn small" data-auth="signup">Sign up</button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><i class="ri-moon-line"></i></button>
+        <button class="cart-trigger icon-btn" id="cartTrigger" aria-label="Open cart">
+          <i class="ri-shopping-bag-3-line"></i><span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content container">
+        <p class="eyebrow reveal">Taste-led discovery in your city</p>
+        <h1 class="hero-title reveal">Restaurants that make dinner feel like a plan.</h1>
+        <p class="hero-copy reveal">Explore trending tables, quick delivery kitchens, luxury dining, and irresistible deals with a cart that follows your cravings.</p>
+        <form class="hero-search reveal" id="heroSearch">
+          <label>
+            <i class="ri-map-pin-2-line"></i>
+            <select id="locationSelect" aria-label="Choose location">
+              <option>Mumbai Central</option>
+              <option>Bengaluru Indiranagar</option>
+              <option>Delhi Connaught Place</option>
+              <option>Pune Koregaon Park</option>
+            </select>
+          </label>
+          <span class="search-divider"></span>
+          <label class="hero-query">
+            <i class="ri-restaurant-2-line"></i>
+            <input id="heroQuery" type="search" placeholder="Search biryani, sushi, cafe..." />
+          </label>
+          <button class="primary-btn" type="submit"><i class="ri-search-line"></i> Search</button>
+        </form>
+        <div class="hero-stats reveal" aria-label="Marketplace statistics">
+          <span><strong data-count="420">0</strong> restaurants</span>
+          <span><strong data-count="38">0</strong> cuisines</span>
+          <span><strong data-count="18">0</strong> min avg delivery</span>
+        </div>
+      </div>
+      <article class="float-card float-card-one glass">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=320&q=80" alt="Pizza" loading="lazy" />
+        <div><strong>Wood-fired pizza</strong><span>30% off tonight</span></div>
+      </article>
+      <article class="float-card float-card-two glass">
+        <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=320&q=80" alt="Biryani" loading="lazy" />
+        <div><strong>Royal biryani</strong><span>4.8 rated near you</span></div>
+      </article>
+      <a class="scroll-indicator" href="#categories" aria-label="Scroll to categories"><span></span></a>
+    </section>
+
+    <section class="section container" id="categories">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Browse by mood</p>
+        <h2>Food categories</h2>
+        <p>Fast shortcuts into the city’s best comfort food, fine plates, and fresh sips.</p>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="section container discovery-panel reveal" id="restaurants">
+      <aside class="filter-panel glass">
+        <div class="filter-head">
+          <h3>Filters</h3>
+          <button class="text-btn" id="clearFilters">Reset</button>
+        </div>
+        <label>Sort by
+          <select id="sortSelect">
+            <option value="recommended">Recommended</option>
+            <option value="rating">Highest rated</option>
+            <option value="time">Fastest delivery</option>
+            <option value="price">Price for two</option>
+          </select>
+        </label>
+        <label>Cuisine
+          <select id="cuisineFilter">
+            <option value="">All cuisines</option>
+          </select>
+        </label>
+        <label>Max delivery time
+          <input type="range" id="timeFilter" min="15" max="60" value="60" />
+          <span><b id="timeFilterValue">60</b> min</span>
+        </label>
+        <label class="check-row"><input type="checkbox" id="dealsOnly" /> Deals only</label>
+        <label class="check-row"><input type="checkbox" id="vegOnly" /> Veg-friendly</label>
+      </aside>
+      <div class="discovery-results">
+        <div class="section-heading compact">
+          <p class="eyebrow">Curated for now</p>
+          <h2>Restaurant discovery</h2>
+        </div>
+        <div class="restaurant-grid" id="restaurantGrid"></div>
+      </div>
+    </section>
+
+    <section class="section container" id="dynamicSections"></section>
+
+    <section class="section app-band">
+      <div class="container app-band-inner reveal">
+        <div>
+          <p class="eyebrow">Pocket concierge</p>
+          <h2>Track cravings, rewards, and reservations from one delicious dashboard.</h2>
+          <p>Save favorites, apply offers, and checkout with animated order tracking built into the frontend.</p>
+        </div>
+        <div class="phone-mock">
+          <div class="phone-notch"></div>
+          <div class="mini-map"></div>
+          <div class="tracking-card glass">
+            <span class="pulse-dot"></span>
+            <strong>Rider arriving in 12 min</strong>
+            <small>Paneer Lababdar Bowl</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sharedUi"></div>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/darkmode.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
